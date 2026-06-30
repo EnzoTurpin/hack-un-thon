@@ -8,4 +8,18 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  server: {
+    proxy: {
+      '/triton': {
+        target: 'http://localhost:8000',
+        rewrite: (path) => path.replace(/^\/triton/, ''),
+        changeOrigin: true,
+      },
+      '/ollama': {
+        target: 'http://localhost:11434',
+        rewrite: (path) => path.replace(/^\/ollama/, ''),
+        changeOrigin: true,
+      },
+    },
+  },
 })
