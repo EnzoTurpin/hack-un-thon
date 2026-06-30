@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg:           #eef1f7;
+  --surface:      #ffffff;
+  --surface-soft: #f6f8fd;
+  --border:       #d4dcea;
+  --border-soft:  #e5eaf5;
+
+  --text-main:    #0c1a3d;
+  --text-sub:     #3a4a6b;
+  --text-muted:   #6b7a99;
+
+  /* Brand — deep navy */
+  --navy:         #0a1f5c;
+  --navy-mid:     #112372;
+  --navy-dark:    #071548;
+  --navy-soft:    rgba(10, 31, 92, 0.07);
+
+  /* Gold accent */
+  --gold:         #b8912a;
+  --gold-light:   #d4aa4a;
+  --gold-soft:    rgba(184, 145, 42, 0.12);
+
+  /* Status */
+  --success:      #006e3c;
+  --success-soft: rgba(0, 110, 60, 0.10);
+  --warning:      #b45309;
+  --danger:       #b91c1c;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(10, 31, 92, 0.06);
+  --shadow-sm: 0 2px 6px rgba(10, 31, 92, 0.08);
+  --shadow-md: 0 4px 16px rgba(10, 31, 92, 0.10);
+  --shadow-lg: 0 8px 32px rgba(10, 31, 92, 0.12);
+
+  font: 15px/1.55 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: var(--text-main);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+h1, h2, h3 { margin: 0; }
+p { margin: 0; }

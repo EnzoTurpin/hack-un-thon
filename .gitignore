@@ -1,0 +1,12 @@
+.claude/
+datasets/cleaned/
+datasets/dataset_v0.json
+datasets/finance_dataset_final.json
+datasets/test_dataset_16000.json
+models/phi3_financial/adapter_config.json
+models/phi3_financial/special_tokens_map.json
+models/phi3_financial/tokenizer.json
+models/phi3_financial/tokenizer_config.json
+rendu/cyber/resultats_tests_robustesse.json
+rendu/ia/resultats_validation_modele.json
+package-lock.json
