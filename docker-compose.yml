@@ -1,0 +1,34 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./ollama_server:/ollama_server
+      - ./tritton_server/setup_ollama.sh:/setup_ollama.sh
+    restart: unless-stopped
+
+  triton:
+    build:
+      context: ./tritton_server
+    container_name: triton
+    ports:
+      - "8000:8000"   # HTTP inference
+      - "8001:8001"   # gRPC inference
+      - "8002:8002"   # Metrics (Prometheus)
+    volumes:
+      - ./model_repository:/opt/tritonserver/model_repository
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+    command: >
+      tritonserver
+      --model-repository=/opt/tritonserver/model_repository
+      --log-verbose=1
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
