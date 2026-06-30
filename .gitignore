@@ -10,3 +10,4 @@ models/phi3_financial/tokenizer_config.json
 rendu/cyber/resultats_tests_robustesse.json
 rendu/ia/resultats_validation_modele.json
 package-lock.json
+CLAUDE.md
