@@ -1,21 +1,15 @@
-# Triton backend to use
 backend: "python"
 
-# Hugging face model path. Parameters must follow this
-# key/value structure
 parameters: {
-  key: "huggingface_model",
-  value: {string_value: "microsoft/Phi-3.5-mini-instruct"}
-}
-# The maximum number of tokens to generate in response
-# to our input
-parameters: {
-  key: "max_output_length",
-  value: {string_value: "512"}
+  key: "ollama_url"
+  value: { string_value: "http://ollama:11434" }
 }
 
-# Triton should expect as input a single string of set
-# length named 'text_input'
+parameters: {
+  key: "ollama_model"
+  value: { string_value: "techcorp-phi3-fin:latest" }
+}
+
 input [
   {
     name: "text_input"
@@ -24,8 +18,6 @@ input [
   }
 ]
 
-# Triton should expect to respond with a single string
-# output of variable length named 'text_output'
 output [
   {
     name: "text_output"
